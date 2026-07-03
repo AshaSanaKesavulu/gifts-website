@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop — Framed. Personalized Portrait Art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="floating-buttons.css">
+<style>
+  .shop-hero{
+    background:var(--canvas);
+    color:var(--ink-light);
+    padding:56px 0 40px;
+  }
+  .shop-hero .eyebrow{display:block; margin-bottom:12px;}
+  .shop-hero h1{font-size:clamp(2rem,3.6vw,2.8rem); color:var(--paper-soft);}
+  .shop-hero p{color:rgba(247,241,226,0.7); max-width:520px; margin-top:14px;}
+
+  .filter-bar{
+    position:sticky; top:74px; z-index:40;
+    background:var(--paper-soft);
+    border-bottom:1px solid var(--line-dark);
+    padding:16px 0;
+  }
+  .filter-row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  .filter-chip{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.76rem;
+    padding:8px 16px;
+    border:1px solid var(--line-dark);
+    background:transparent;
+    color:var(--ink-mute);
+    border-radius:20px;
+  }
+  .filter-chip.active{
+    background:var(--ink-dark);
+    color:var(--paper-soft);
+    border-color:var(--ink-dark);
+  }
+
+  .shop-section{padding:52px 0 100px;}
+  .placard-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:34px;
+  }
+
+  @media (max-width:860px){
+    .placard-grid{grid-template-columns:1fr 1fr;}
+    .filter-bar{top:0;}
+  }
+  @media (max-width:560px){
+    .placard-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="index.html" class="brand">Framed<em>.</em></a>
+    <div class="nav-links">
+      <a href="index.html#offerings">How it works</a>
+      <a href="products.html">Shop</a>
+      <a href="index.html#testimonials">Stories</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="https://wa.me/910000000000" class="nav-cta">Talk to us</a>
+    </div>
+    <button class="nav-toggle" aria-label="menu">☰</button>
+  </nav>
+</header>
+
+<section class="shop-hero">
+  <div class="wrap">
+    <span class="eyebrow">The Full Collection</span>
+    <h1>Pick your favourite, then message us.</h1>
+    <p>Browse everything we make. When you're ready, tap the WhatsApp or Instagram icon to chat with us directly and place your order.</p>
+  </div>
+</section>
+
+<div class="filter-bar">
+  <div class="wrap filter-row" id="filterRow"></div>
+</div>
+
+<section class="shop-section">
+  <div class="wrap">
+    <div class="placard-grid" id="productGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-bottom">
+      <span>© 2026 Framed. All rights reserved.</span>
+      <span><a href="index.html">Back to home</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating chat buttons: bottom-right, visible on every page -->
+<div class="chat-fabs">
+  <a href="https://wa.me/910000000000" target="_blank" class="chat-fab fab-wa" aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 32 32" width="28" height="28" fill="none"><path d="M16 4C9.4 4 4 9.4 4 16c0 2.4.7 4.6 1.9 6.5L4 28l5.7-1.8C11.5 27.3 13.7 28 16 28c6.6 0 12-5.4 12-12S22.6 4 16 4z" fill="#25D366"/><path d="M22.4 19.1c-.3.9-1.7 1.7-2.5 1.8-.7.1-1.5.2-4.8-1.1-4-1.6-6.6-5.6-6.8-5.9-.2-.3-1.6-2.2-1.6-4.1s1-2.9 1.4-3.3c.3-.3.7-.5 1.1-.5h.8c.2 0 .6 0 .9.7.3.9 1.2 3 1.3 3.2.1.2.2.4 0 .7-.1.3-.2.4-.4.6l-.6.7c-.2.2-.4.4-.2.8.2.4.9 1.6 2 2.6 1.4 1.2 2.5 1.6 2.9 1.8.4.2.6.1.8-.1l1-1.1c.3-.3.5-.3.8-.2.3.1 2.1 1 2.4 1.2.3.2.5.3.6.4.1.2.1.9-.2 1.8z" fill="#fff"/></svg>
+  </a>
+  <a href="https://instagram.com/yourinstagramusername" target="_blank" class="chat-fab fab-ig" aria-label="Message us on Instagram">
+    <svg viewBox="0 0 32 32" width="26" height="26" fill="none"><rect x="4" y="4" width="24" height="24" rx="7" fill="url(#igGrad)"/><rect x="9.5" y="9.5" width="13" height="13" rx="4" stroke="#fff" stroke-width="1.8"/><circle cx="16" cy="16" r="3.4" stroke="#fff" stroke-width="1.8"/><circle cx="21.6" cy="10.4" r="1.1" fill="#fff"/><defs><linearGradient id="igGrad" x1="4" y1="28" x2="28" y2="4"><stop stop-color="#f9ce34"/><stop offset="0.5" stop-color="#ee2a7b"/><stop offset="1" stop-color="#6228d7"/></linearGradient></defs></svg>
+  </a>
+</div>
+
+<script src="products-data.js"></script>
+<script>
+  const grid = document.getElementById('productGrid');
+  const filterRow = document.getElementById('filterRow');
+  let activeCategory = "All";
+
+  function money(n){ return '₹' + n.toLocaleString('en-IN'); }
+
+  function renderFilters(){
+    filterRow.innerHTML = CATEGORIES.map(cat =>
+      `<button class="filter-chip ${cat===activeCategory?'active':''}" data-cat="${cat}">${cat}</button>`
+    ).join('');
+    filterRow.querySelectorAll('.filter-chip').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        activeCategory = btn.dataset.cat;
+        renderFilters();
+        renderGrid();
+      });
+    });
+  }
+
+  function renderGrid(){
+    const list = activeCategory === "All" ? PRODUCTS : PRODUCTS.filter(p=>p.category===activeCategory);
+    grid.innerHTML = list.map(p => `
+      <div class="placard">
+        <div class="placard-art ${p.image ? '' : p.art}">
+          ${p.image ? `<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;">` : ''}
+        </div>
+        <div class="placard-label">
+          <span class="kicker">${p.category}</span>
+          <h3>${p.name}</h3>
+          <p class="desc">${p.desc}</p>
+          <div class="placard-price"><span class="from">starting at</span><span class="amt">${money(p.price)}</span></div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Mobile nav toggle (matches index.html behaviour)
+  const toggle = document.querySelector('.nav-toggle');
+  const links = document.querySelector('.nav-links');
+  toggle.addEventListener('click', () => {
+    const isVisible = links.style.display === 'flex';
+    links.style.display = isVisible ? 'none' : 'flex';
+    links.style.cssText += isVisible ? '' : 'position:absolute; top:74px; left:0; right:0; background:#1A1712; flex-direction:column; padding:20px 28px; gap:18px; border-bottom:1px solid rgba(199,150,60,0.28); z-index:90;';
+  });
+
+  renderFilters();
+  renderGrid();
+</script>
+
+</body>
+</html>
